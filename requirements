@@ -1,0 +1,245 @@
+
+# **: وثيقة المتطلبات المحدّثة SRS**
+
+# **Office Schedule**
+
+SRS v1.1
+
+Updated Software Requirements Specification
+
+**نوع النظام:** تطبيق لإدارة مواعيد تخصيص المكتب.
+
+**المنصة:** Flutter Mobile Application.
+
+**المستخدمون:** مسؤولة قسم الإناث، مسؤولا تطبيق الشباب، وأعضاء الشباب.
+
+**مصدر البيانات:** Firebase.
+
+## **1. وصف المشروع (Project Description)**
+
+تطبيق يهدف إلى تنظيم مواعيد استخدام المكتب من قبل فئة الإناث، التي تستخدم المكتب في أوقات محددة، بينما يكون الاستخدام الاعتيادي للمكتب من قبل فئة الشباب.
+
+يتيح التطبيق لمسؤولة قسم الإناث تسجيل طلبات المواعيد، ثم مراجعتها من قبل مسؤولي تطبيق الشباب واعتمادها أو رفضها.
+
+عند اعتماد الموعد، يظهر في التقويم الأسبوعي للشباب، ويتم إرسال إشعار إليهم في يوم الموعد لتذكيرهم بضرورة إخلاء المكتب.
+
+## **2. نطاق المشروع (Project Scope)**
+
+### **ما يتضمنه الإصدار الأول**
+
+- تسجيل الدخول حسب دور المستخدم.
+- إضافة طلب موعد من مسؤولة الإناث.
+- مراجعة الطلبات من مسؤولي الشباب.
+- الموافقة أو الرفض.
+- عرض التقويم الأسبوعي.
+- تعديل وإلغاء المواعيد المعتمدة.
+- إرسال الإشعارات.
+- منع تعارض المواعيد.
+
+### **ما لا يتضمنه الإصدار الأول**
+
+- إدارة عدة مكاتب.
+- حسابات خاصة لأعضاء الإناث.
+- نظام محادثات.
+- إدارة دوام الشباب.
+- إحصائيات وتقارير.
+- اقتراح المواعيد البديلة تلقائياً.
+
+## **3. المتطلبات الوظيفية (Functional Requirements)**
+
+حدّثت المتطلبات السابقة لتناسب الأدوار الجديدة.
+
+| ID    | المتطلب                                                |
+| ----- | ------------------------------------------------------ |
+| FR-01 | يستطيع المستخدم تسجيل الدخول حسب حسابه.                |
+| FR-02 | تستطيع مسؤولة الإناث إضافة طلب موعد.                   |
+| FR-03 | يجب أن يتضمن الطلب عنواناً وتاريخاً ووقت بداية ونهاية. |
+| FR-04 | يحفظ الطلب بحالة Pending.                              |
+| FR-05 | يصل إشعار إلى المسؤولين عند إضافة طلب.                 |
+| FR-06 | يستطيع المسؤولان مشاهدة الطلبات المعلقة.               |
+| FR-07 | يستطيع أحد المسؤولين الموافقة أو الرفض.                |
+| FR-08 | لا يستطيع المسؤول اعتماد طلب سبق اتخاذ قرار بشأنه.     |
+| FR-09 | يستطيع النظام تسجيل هوية المسؤول الذي اتخذ القرار.     |
+| FR-10 | تستطيع مسؤولة الإناث متابعة حالة طلباتها.              |
+| FR-11 | تظهر المواعيد المعتمدة فقط في تقويم الشباب.            |
+| FR-12 | يستطيع المسؤول تعديل الموعد المعتمد.                   |
+| FR-13 | يستطيع المسؤول إلغاء الموعد المعتمد.                   |
+| FR-14 | يصل إشعار للشباب في يوم الموعد.                        |
+| FR-15 | تصل إشعارات عند تعديل الموعد أو إلغائه.                |
+| FR-16 | لا يستطيع العضو العادي تعديل أو إضافة المواعيد.        |
+
+## **4. قواعد العمل (Business Rules)**
+
+| ID    | القاعدة                                                           |
+| ----- | ----------------------------------------------------------------- |
+| BR-01 | المكتب متاح للشباب بشكل اعتيادي.                                  |
+| BR-02 | مواعيد الإناث تحتاج إلى موافقة أحد مسؤولي الشباب.                 |
+| BR-03 | لا يظهر الموعد في تقويم الشباب قبل الموافقة.                      |
+| BR-04 | لا يسمح باعتماد موعد يتعارض مع موعد معتمد آخر.                    |
+| BR-05 | لا يستطيع المسؤول الموافقة على طلب تمت معالجته مسبقاً.            |
+| BR-06 | يجب تسجيل هوية منشئ الطلب وهوية المسؤول الذي وافق أو رفض.         |
+| BR-07 | يجب التحقق من التعارض عند تعديل موعد معتمد.                       |
+| BR-08 | إلغاء الموعد يزيله من قائمة المواعيد القادمة المعتمدة.            |
+| BR-09 | كل دور يمتلك صلاحيات محددة لا يمكن تجاوزها من الواجهة أو Backend. |
+
+## **5. حالات الموعد (Appointment Status)**
+
+| الحالة    | معناها                            |
+| --------- | --------------------------------- |
+| Pending   | بانتظار موافقة أحد المسؤولين      |
+| Approved  | تمت الموافقة وأصبح الموعد معتمداً |
+| Rejected  | تم رفض الطلب                      |
+| Cancelled | تم إلغاء موعد معتمد               |
+
+## **6. المتطلبات غير الوظيفية (Non-Functional Requirements)**
+
+- **Security:** حماية حسابات المستخدمين.
+- **Authorization:** تطبيق الصلاحيات حسب الدور.
+- **Reliability:** ضمان عدم اعتماد موعد متعارض.
+- **Usability:** واجهة سهلة وواضحة.
+- **Maintainability:** فصل منطق العمل عن الواجهات ومصدر البيانات.
+- **Consistency:** ظهور بيانات المواعيد المعتمدة نفسها لجميع الأعضاء.
+
+# **ثالثاً: تصميم النظام ورسم المخططات (System Design)**
+
+سنرسم ثلاثة مخططات أساسية. لكل مخطط هدف مختلف، ولا نحتاج إلى أكثر منها الآن.
+
+## **1. Use Case Diagram**
+
+هذا المخطط يجيب عن السؤال:
+
+**من يستطيع تنفيذ ماذا داخل النظام؟**
+
+\#chatgpt-mermaid-\_r_274\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_274\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_274\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_274\_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-\_r_274\_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_274\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_274\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_274\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_274\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_274\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_274\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_274\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_274\_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_274\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_274\_ p{margin:0;}#chatgpt-mermaid-\_r_274\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_274\_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_274\_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_274\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_274\_ .label text,#chatgpt-mermaid-\_r_274\_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_274\_ .node rect,#chatgpt-mermaid-\_r_274\_ .node circle,#chatgpt-mermaid-\_r_274\_ .node ellipse,#chatgpt-mermaid-\_r_274\_ .node polygon,#chatgpt-mermaid-\_r_274\_ .node path{fill:rgb(17, 40, 19);stroke:rgb(58, 132, 63);stroke-width:1px;}#chatgpt-mermaid-\_r_274\_ .rough-node .label text,#chatgpt-mermaid-\_r_274\_ .node .label text,#chatgpt-mermaid-\_r_274\_ .image-shape .label,#chatgpt-mermaid-\_r_274\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_274\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_274\_ .rough-node .label,#chatgpt-mermaid-\_r_274\_ .node .label,#chatgpt-mermaid-\_r_274\_ .image-shape .label,#chatgpt-mermaid-\_r_274\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_274\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_274\_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_274\_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_274\_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-\_r_274\_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-\_r_274\_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-\_r_274\_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_274\_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_274\_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-\_r_274\_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-\_r_274\_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_274\_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_274\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_274\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_274\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_274\_ .icon-shape,#chatgpt-mermaid-\_r_274\_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-\_r_274\_ .icon-shape p,#chatgpt-mermaid-\_r_274\_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-\_r_274\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_274\_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_274\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_274\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_274\_ .node .neo-node{stroke:rgb(58, 132, 63);}#chatgpt-mermaid-\_r_274\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_274\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_274\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_274\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_274\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_274\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_274\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_274\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_274\_ [data-look="neo"].node .neo-line path{stroke:rgb(58, 132, 63);filter:none;}#chatgpt-mermaid-\_r_274\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_274\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_274\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_274\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_274\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_274\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_274\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_274\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(140, 223, 173);}#chatgpt-mermaid-\_r_274\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(140, 223, 173);}#chatgpt-mermaid-\_r_274\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_274\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_274\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(2, 28, 12);stroke:rgb(26, 75, 45);stroke-width:1px;}#chatgpt-mermaid-\_r_274\_ .node rect,#chatgpt-mermaid-\_r_274\_ .node circle,#chatgpt-mermaid-\_r_274\_ .node ellipse,#chatgpt-mermaid-\_r_274\_ .node polygon,#chatgpt-mermaid-\_r_274\_ .node path{fill:rgb(0, 55, 22);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_274\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_274\_ .mermaid-decision .label-container{fill:rgb(2, 28, 12);stroke:rgb(26, 75, 45);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_274\_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_274\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_274\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Office Scheduleإضافة طلب موعدمتابعة حالة الطلبعرض الطلبات المعلقةالموافقة على الطلبرفض الطلبتعديل موعد معتمدإلغاء موعد معتمدعرض التقويم الأسبوعياستقبال الإشعاراتمسؤولة قسم الإناثالمسؤول الأولالمسؤول الثانيعضو من الشباب
+
+**ماذا نتعلم من هذا المخطط؟**
+
+- تحديد Actors.
+- تحديد مسؤوليات كل Actor.
+- الفصل بين صلاحيات المستخدمين.
+- فهم حدود النظام قبل تصميم الشاشات.
+
+ملاحظة: المسؤولان يمثلان Actor واحداً من ناحية الصلاحيات؛ لأنهما يمتلكان الدور نفسه، حتى لو كان لدينا حسابان مختلفان.
+
+## **2. Activity Diagram**
+
+هذا أهم مخطط في مشروعنا؛ لأنه يوضح دورة حياة الموعد والقرارات التي تحدث خلال تنفيذها.
+
+\#chatgpt-mermaid-\_r_275\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_275\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_275\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_275\_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-\_r_275\_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_275\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_275\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_275\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_275\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_275\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_275\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_275\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_275\_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_275\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_275\_ p{margin:0;}#chatgpt-mermaid-\_r_275\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_275\_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_275\_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_275\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_275\_ .label text,#chatgpt-mermaid-\_r_275\_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_275\_ .node rect,#chatgpt-mermaid-\_r_275\_ .node circle,#chatgpt-mermaid-\_r_275\_ .node ellipse,#chatgpt-mermaid-\_r_275\_ .node polygon,#chatgpt-mermaid-\_r_275\_ .node path{fill:rgb(17, 40, 19);stroke:rgb(58, 132, 63);stroke-width:1px;}#chatgpt-mermaid-\_r_275\_ .rough-node .label text,#chatgpt-mermaid-\_r_275\_ .node .label text,#chatgpt-mermaid-\_r_275\_ .image-shape .label,#chatgpt-mermaid-\_r_275\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_275\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_275\_ .rough-node .label,#chatgpt-mermaid-\_r_275\_ .node .label,#chatgpt-mermaid-\_r_275\_ .image-shape .label,#chatgpt-mermaid-\_r_275\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_275\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_275\_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_275\_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_275\_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-\_r_275\_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-\_r_275\_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-\_r_275\_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_275\_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_275\_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-\_r_275\_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-\_r_275\_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_275\_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_275\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_275\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_275\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_275\_ .icon-shape,#chatgpt-mermaid-\_r_275\_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-\_r_275\_ .icon-shape p,#chatgpt-mermaid-\_r_275\_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-\_r_275\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_275\_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_275\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_275\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_275\_ .node .neo-node{stroke:rgb(58, 132, 63);}#chatgpt-mermaid-\_r_275\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_275\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_275\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_275\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_275\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_275\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_275\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_275\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_275\_ [data-look="neo"].node .neo-line path{stroke:rgb(58, 132, 63);filter:none;}#chatgpt-mermaid-\_r_275\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_275\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_275\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_275\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_275\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_275\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_275\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_275\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(140, 223, 173);}#chatgpt-mermaid-\_r_275\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(140, 223, 173);}#chatgpt-mermaid-\_r_275\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_275\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_275\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(2, 28, 12);stroke:rgb(26, 75, 45);stroke-width:1px;}#chatgpt-mermaid-\_r_275\_ .node rect,#chatgpt-mermaid-\_r_275\_ .node circle,#chatgpt-mermaid-\_r_275\_ .node ellipse,#chatgpt-mermaid-\_r_275\_ .node polygon,#chatgpt-mermaid-\_r_275\_ .node path{fill:rgb(0, 55, 22);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_275\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_275\_ .mermaid-decision .label-container{fill:rgb(2, 28, 12);stroke:rgb(26, 75, 45);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_275\_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_275\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_275\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Startمسؤولة الإناث تسجل الدخولإضافة تفاصيل الموعدالتحقق من صحة البياناتالبيانات صحيحة؟حفظ الطلب Pendingإشعار المسؤولينأحد المسؤولين يفتح الطلبمراجعة الموعدهل تمت الموافقة؟رفض الطلبإشعار مسؤولة الإناثEndالتحقق من التعارضيوجد تعارض؟رفض الاعتماد وإظهار التعارضتحديث الحالة Approvedإظهار الموعد في التقويمجدولة إشعار يوم الموعدإرسال إشعار للشبابEndلانعملانعمنعملا
+
+لاحظي أننا أضفنا خطوة التحقق من التعارض عند الموافقة، وليس فقط عند إضافة الطلب.
+
+لماذا؟
+
+لأنه قد يُضاف طلبان متداخلان في الوقت نفسه، ويكون كلاهما Pending. لذلك يجب أن نتحقق مرة أخرى لحظة الاعتماد.
+
+إذا ظهر تعارض، لا نحول الطلب تلقائياً إلى Rejected؛ بل نتركه Pending حتى يتمكن المسؤول من اتخاذ قرار مناسب، مثل رفضه أو طلب تعديل وقته.
+
+## **3. ERD – Entity Relationship Diagram**
+
+هذا المخطط يوضح البيانات التي يحتاج النظام إلى تخزينها والعلاقات بينها.
+
+أقترح البدء بجدولين منطقيين فقط:
+
+\#chatgpt-mermaid-\_r_276\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_276\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_276\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_276\_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-\_r_276\_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_276\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_276\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_276\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_276\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_276\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_276\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_276\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_276\_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_276\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_276\_ p{margin:0;}#chatgpt-mermaid-\_r_276\_ .entityBox{fill:rgb(17, 40, 19);stroke:rgb(58, 132, 63);}#chatgpt-mermaid-\_r_276\_ .relationshipLabelBox{fill:rgb(48, 48, 48);opacity:0.7;background-color:rgb(48, 48, 48);}#chatgpt-mermaid-\_r_276\_ .relationshipLabelBox rect{opacity:0.5;}#chatgpt-mermaid-\_r_276\_ .labelBkg{background-color:rgba(48, 48, 48, 0.5);}#chatgpt-mermaid-\_r_276\_ .edgeLabel{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_276\_ .edgeLabel .label rect{fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_276\_ .edgeLabel .label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_276\_ .edgeLabel .label{fill:rgb(58, 132, 63);font-size:14px;}#chatgpt-mermaid-\_r_276\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_276\_ .edge-pattern-dashed{stroke-dasharray:8,8;}#chatgpt-mermaid-\_r_276\_ .node rect,#chatgpt-mermaid-\_r_276\_ .node circle,#chatgpt-mermaid-\_r_276\_ .node ellipse,#chatgpt-mermaid-\_r_276\_ .node polygon{fill:rgb(17, 40, 19);stroke:rgb(58, 132, 63);stroke-width:1px;}#chatgpt-mermaid-\_r_276\_ .relationshipLine{stroke:rgb(175, 175, 175);stroke-width:1px;fill:none;}#chatgpt-mermaid-\_r_276\_ .marker{fill:none!important;stroke:rgb(175, 175, 175)!important;stroke-width:1;}#chatgpt-mermaid-\_r_276\_ [data-look=neo].labelBkg{background-color:rgba(48, 48, 48, 0.5);}#chatgpt-mermaid-\_r_276\_ .node .neo-node{stroke:rgb(58, 132, 63);}#chatgpt-mermaid-\_r_276\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_276\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_276\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_276\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_276\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_276\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_276\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_276\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_276\_ [data-look="neo"].node .neo-line path{stroke:rgb(58, 132, 63);filter:none;}#chatgpt-mermaid-\_r_276\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_276\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_276\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_276\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_276\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_276\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_276\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_276\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}USERSstringidPKstringnamestringemailstringroleAPPOINTMENTSstringidPKstringtitlestringnotesdatetimestartAtdatetimeendAtstringstatusstringcreatedByFKstringreviewedByFKdatetimecreatedAtdatetimereviewedAtstringrejectionReasoncreatesreviews
+
+العلاقات:
+
+- المستخدم الواحد يمكنه إنشاء عدة مواعيد.
+- المستخدم الواحد يمكنه مراجعة عدة مواعيد.
+- كل موعد له منشئ واحد.
+- الموعد المعلق لا يكون له مسؤول مراجعة بعد.
+- الموعد المعتمد أو المرفوض يكون له مسؤول مراجعة.
+
+**لماذا لم نضف جدولاً للإشعارات؟**
+
+لأننا نريد إبقاء النسخة الأولى بسيطة. يمكن إدارة جدولة الإشعارات وحالة إرسالها باستخدام آليات Backend، وإضافة سجل مستقل لاحقاً إذا احتجنا إلى تتبع أكثر تفصيلاً.
+
+# **رابعاً: نموذج البيانات المقترح في Flutter وFirebase**
+
+بعد رسم ERD يمكننا تحويله إلى نموذج برمجي.
+
+## **User Entity**
+
+```
+enum UserRole {
+  femaleCoordinator,
+  admin,
+  member,
+}
+```
+
+## **Appointment Entity**
+
+```
+enum AppointmentStatus {
+  pending,
+  approved,
+  rejected,
+  cancelled,
+}
+```
+
+والخصائص الأساسية:
+
+```
+class Appointment {
+  final String id;
+  final String title;
+  final String? notes;
+  final DateTime startAt;
+  final DateTime endAt;
+  final AppointmentStatus status;
+  final String createdBy;
+  final String? reviewedBy;
+  final DateTime createdAt;
+  final DateTime? reviewedAt;
+  final String? rejectionReason;
+}
+```
+
+هذه مجرد صورة أولية للـ Entity، ولسنا بحاجة إلى كتابة جميع التفاصيل الآن.
+
+## **هيكل Firebase المقترح**
+
+```
+Firestore
+│
+├── users
+│   ├── userId1
+│   ├── userId2
+│   └── userId3
+│
+└── appointments
+    ├── appointmentId1
+    ├── appointmentId2
+    └── appointmentId3
+```
+
+أما الإشعارات فتُدار من خلال Firebase Cloud Messaging مع Backend مسؤول عن إرسالها.
+
+ملاحظة هندسية مهمة: لا نضع صلاحيات المستخدم داخل الواجهة فقط. يجب أن تتحقق قواعد Firestore أو Backend من أن صاحب الطلب هو Female Coordinator، وأن من يعتمد الطلب هو Admin مختلف عن منشئه، وأن العضو لا يستطيع الكتابة. كما يجب تنفيذ اعتماد الموعد والتحقق من التعارض بطريقة ذرية على الخادم.
+
+# **خامساً: قرارات هندسية نعتمدها قبل البرمجة**
+
+أريد تثبيت هذه القرارات حتى لا نعود ونغير التصميم باستمرار:
+
+| القرار             | الاختيار                          |
+| ------------------ | --------------------------------- |
+| عدد التطبيقات      | تطبيق Flutter واحد                |
+| عدد الأدوار        | 3 أدوار                           |
+| عدد المسؤولين      | حسابان Admin                      |
+| حساب مسؤولة الإناث | حساب مستقل بدور FemaleCoordinator |
+| تسجيل المستخدمين   | حسابات ينشئها المسؤول مسبقاً      |
+| قاعدة البيانات     | Cloud Firestore                   |
+| المصادقة           | Firebase Authentication           |
+| الإشعارات          | Firebase Cloud Messaging          |
+| إدارة الحالة       | Riverpod                          |
+| المعمارية          | Feature-First مع فصل الطبقات      |
+
+وأضيف قراراً مهماً: لا نسمح بالتسجيل العام المفتوح. لأن التطبيق مخصص لمجموعة محددة، فمن الأفضل إنشاء حسابات الأعضاء مسبقاً.
+
+
+
+
+**الخطوة التي أقترح أن نعمل عليها الآن هي تصميم Wireframes للشاشات الثلاث، مع تحديد ما يظهر لكل Role بشكل منفصل.** بعدها نكون جاهزين للانتقال إلى كتابة الكود بثقة، دون أن نضيع في تفاصيل غير ضرورية.
